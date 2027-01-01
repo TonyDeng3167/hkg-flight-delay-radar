@@ -315,7 +315,7 @@ export function RoutesTab({
       {/* Full Comparison Table */}
       <section className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="px-5 py-3 bg-slate-50/70 border-b border-slate-200/70 text-xs text-slate-500">
-          共 <strong className="text-slate-900 tabular-nums">{filtered.length}</strong> 条记录 · 点击任意行查看对应的航班明细排行
+          共 <strong className="text-slate-900 tabular-nums">{filtered.length}</strong> 条记录 · 点击任意{mode === 'routes' ? '机场查看详细档案与航司对比' : '航司查看对应航班明细'}
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left border-collapse">

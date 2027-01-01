@@ -10,10 +10,12 @@ import type {
 } from './types';
 import { Header } from './components/Header';
 import { OverviewTab } from './components/OverviewTab';
+import { MapTab } from './components/MapTab';
 import { FlightsTab } from './components/FlightsTab';
 import { RoutesTab } from './components/RoutesTab';
 import { AboutTab } from './components/AboutTab';
 import { FlightDetailDrawer } from './components/FlightDetailDrawer';
+import { AirportProfileDrawer } from './components/AirportProfileDrawer';
 
 export default function App() {
   const [summary, setSummary] = useState<SummaryData | null>(null);
@@ -30,6 +32,7 @@ export default function App() {
 
   // Drawer + lazy-loaded detail cache
   const [selectedFlight, setSelectedFlight] = useState<FlightSummary | null>(null);
+  const [selectedAirport, setSelectedAirport] = useState<string | null>(null);
   const [detailCache, setDetailCache] = useState<FlightsDetailPayload | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const detailRequestedRef = useRef(false);
@@ -62,11 +65,17 @@ export default function App() {
 
   const handleSelectFlight = useCallback(
     (flight: FlightSummary) => {
+      setSelectedAirport(null);
       setSelectedFlight(flight);
       ensureDetailLoaded();
     },
     [ensureDetailLoaded],
   );
+
+  const handleSelectAirport = useCallback((code: string) => {
+    setSelectedFlight(null);
+    setSelectedAirport(code);
+  }, []);
 
   const handleViewAllFlights = useCallback((dir?: ViewDirection) => {
     if (dir) setDirection(dir);
@@ -77,6 +86,7 @@ export default function App() {
   }, []);
 
   const handleJumpToRoute = useCallback((code: string) => {
+    setSelectedAirport(null);
     setRouteFilter(code);
     setAirlineFilter('');
     setSearchQuery('');
@@ -146,7 +156,15 @@ export default function App() {
             threshold={threshold}
             onSelectFlight={handleSelectFlight}
             onViewAllFlights={handleViewAllFlights}
-            onViewRoute={handleJumpToRoute}
+            onViewRoute={handleSelectAirport}
+          />
+        )}
+        {activeTab === 'map' && (
+          <MapTab
+            data={summary}
+            direction={direction}
+            threshold={threshold}
+            onSelectAirport={handleSelectAirport}
           />
         )}
         {activeTab === 'flights' && (
@@ -168,7 +186,7 @@ export default function App() {
             data={summary}
             direction={direction}
             threshold={threshold}
-            onJumpToRoute={handleJumpToRoute}
+            onJumpToRoute={handleSelectAirport}
             onJumpToAirline={handleJumpToAirline}
           />
         )}
@@ -194,6 +212,16 @@ export default function App() {
         detailLoading={detailLoading}
         onClose={() => setSelectedFlight(null)}
         onSelectFlight={handleSelectFlight}
+      />
+
+      <AirportProfileDrawer
+        airportCode={selectedAirport}
+        summary={summary}
+        direction={direction}
+        threshold={threshold}
+        onClose={() => setSelectedAirport(null)}
+        onSelectFlight={handleSelectFlight}
+        onViewAllRouteFlights={handleJumpToRoute}
       />
     </div>
   );

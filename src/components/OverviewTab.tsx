@@ -488,7 +488,7 @@ export function OverviewTab({
             <h2 className="text-base font-bold text-slate-900">
               {directionText}延误率最高的航线（执飞 ≥90 班）
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">点击任意航线卡片，筛选查看该航线全部航班</p>
+            <p className="text-xs text-slate-500 mt-0.5">点击任意航线卡片，查看该机场档案、航司对比与航班明细</p>
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

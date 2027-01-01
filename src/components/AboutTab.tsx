@@ -45,6 +45,9 @@ export function AboutTab({ meta }: { meta: SummaryData['meta'] }) {
             <div className="mt-1 text-xs text-slate-600 tabular-nums">
               共 {meta.totalRecords.toLocaleString()} 条客运航班记录 · 更新于 {genDate} (HKT)
             </div>
+            <div className="mt-2 text-[11px] text-slate-500">
+              机场坐标/海拔/ICAO 档案来源：OurAirports（Public Domain）
+            </div>
           </div>
         </div>
       </div>

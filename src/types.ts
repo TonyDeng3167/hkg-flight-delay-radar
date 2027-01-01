@@ -1,7 +1,7 @@
 export type Direction = 'dep' | 'arr';
 export type ViewDirection = 'dep' | 'arr' | 'all';
 export type Threshold = 15 | 30 | 60;
-export type TabId = 'overview' | 'flights' | 'routes' | 'about';
+export type TabId = 'overview' | 'map' | 'flights' | 'routes' | 'about';
 
 export interface StatsBucket {
   total: number;

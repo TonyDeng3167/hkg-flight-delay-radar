@@ -8,6 +8,7 @@ import {
   MapPin,
   Info,
   Radar,
+  Globe2,
 } from 'lucide-react';
 import type { SummaryData, TabId, Threshold, ViewDirection } from '../types';
 
@@ -26,6 +27,7 @@ interface HeaderProps {
 
 const TABS: { id: TabId; label: string; icon: typeof BarChart3 }[] = [
   { id: 'overview', label: '数据总览', icon: BarChart3 },
+  { id: 'map', label: '航线地图', icon: Globe2 },
   { id: 'flights', label: '高延误航班', icon: ListOrdered },
   { id: 'routes', label: '航线与航司', icon: MapPin },
   { id: 'about', label: '开放数据说明', icon: Info },
