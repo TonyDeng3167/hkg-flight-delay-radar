@@ -1,0 +1,57 @@
+name: Update HKIA Flight Data & Deploy Pages
+
+on:
+  schedule:
+    # Run daily at 02:30 UTC (10:30 AM Hong Kong time), after previous day data settles
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Restore HKIA daily JSON cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/hkia
+          key: hkia-raw-${{ github.run_id }}
+          restore-keys: |
+            hkia-raw-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch latest 90-day HKIA open data
+        run: node scripts/fetch-hkia-data.mjs || echo "::warning::HKIA live fetch failed; falling back to committed snapshot"
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

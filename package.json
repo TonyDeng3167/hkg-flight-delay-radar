@@ -1,0 +1,29 @@
+{
+  "name": "hkg-flight-delay-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "香港国际机场往返航班延误概率分析 — 基于 HKIA 官方开放数据的个人免费项目",
+  "scripts": {
+    "fetch-data": "node scripts/fetch-hkia-data.mjs",
+    "fetch-data:refresh": "node scripts/fetch-hkia-data.mjs --refresh",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
